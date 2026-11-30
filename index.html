@@ -342,9 +342,10 @@ body{
   margin-left:auto;margin-right:auto;
 }
 .title__img{display:block;width:100%;height:auto;animation:neonBreath 3.6s ease-in-out infinite}
+/* 呼吸只动透明度（合成器层），不碰 filter——老内核滤镜不可靠，光晕已烘焙进 PNG */
 @keyframes neonBreath{
-  0%,100%{filter:brightness(.9)}
-  50%{filter:brightness(1.08)}
+  0%,100%{opacity:.82}
+  50%{opacity:1}
 }
 
 /* 字标下方的 slogan 线：这句是品牌主标语，给足分量，别读成技术标签 */
@@ -766,7 +767,7 @@ body{
     </svg>
 
     <h1 class="title title--flow in in3">
-      <img class="title__img" src="assets/title-neon.png" width="1520" height="488" alt="无限可能的学校">
+      <img class="title__img" src="assets/title-neon.png" width="1520" height="657" alt="无限可能的学校">
     </h1>
 
     <div class="spec in in4" aria-hidden="true">
