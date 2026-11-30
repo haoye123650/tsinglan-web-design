@@ -264,7 +264,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   transform-origin:right center;
   transition:transform .7s cubic-bezier(.6,0,.32,1);
   backface-visibility:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  /* 门面版式与海报同坐标：编号对海报左上编号、姓名对海报姓名行，开门瞬间文字对齐 */
+  container-type:inline-size;
+  display:block;
 }
 .card--door.is-open .card__door{transform:perspective(900px) rotateY(104deg)}
 /* 门板装饰：内框线 + 场次编号 + 提示 */
@@ -272,11 +274,15 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   content:"";position:absolute;inset:12px;border:1px solid rgba(255,217,168,.28);border-radius:20px;pointer-events:none;
 }
 .card__door-num{
-  font-family:var(--font-led);font-size:clamp(72px,24vw,120px);font-weight:900;line-height:.9;
-  color:rgba(255,217,168,.5);letter-spacing:-.06em;
+  position:absolute;left:7.5%;top:5%;
+  font-family:var(--font-led);font-size:5.4cqw;font-weight:700;line-height:1;
+  color:rgba(255,217,168,.85);letter-spacing:.04em;
 }
-.card__door-t{color:#FFD9A8;font-size:12px;font-weight:600;letter-spacing:.14em;text-indent:.14em}
-.card__door-sub{color:rgba(255,217,168,.6);font-size:11px;letter-spacing:.14em;padding:0 18px;text-align:center}
+.card__door-t{position:absolute;left:0;right:0;top:57%;text-align:center;color:#FFD9A8;font-size:12px;font-weight:600;letter-spacing:.14em;text-indent:.14em}
+.card__door-sub{
+  position:absolute;left:14.2%;top:17.6%;max-width:80%;
+  color:rgba(255,217,168,.85);font-size:4.6cqw;font-weight:700;line-height:1.1;letter-spacing:.06em;
+}
 /* 门开后预选标记：海报右上角一枚金框角标（原卡内标记被海报盖住） */
 .card__pick{
   position:absolute;z-index:6;top:12px;right:12px;pointer-events:none;
@@ -452,7 +458,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
       <button type="button" class="edge edge--prev" id="deck-prev" aria-label="上一场" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="deck" id="deck" aria-label="十二场工作坊，左右滑动换场">
         <label class="card card--door" id="w01"><input type="radio" name="workshop" autocomplete="off" value="01"><span class="card__face"><img class="card__poster" width="900" height="1575" data-src="assets/posters/01.jpg" alt="01 场海报：成长沃土，数智赋能：清澜山德育生态 · 林静姿"><span class="card__door" aria-hidden="true"><b class="card__door-num">01</b><span class="card__door-t">点击开门 查看工作坊详情</span><span class="card__door-sub">林静姿</span><span class="card__keyhole"><i></i></span></span><span class="card__top"><b>01</b><span class="card__end"><span class="card__flag">已预选</span><i class="card__sq" aria-hidden="true"></i></span></span><span class="card__body"><span class="card__name">成长沃土，数智赋能：清澜山德育生态</span><span class="card__who">林静姿</span></span><span class="card__meta"><span>地点<b>A101</b></span><span>名额<b>200 人</b></span></span></span></label>
-        <label class="card card--door" id="w02"><input type="radio" name="workshop" autocomplete="off" value="02"><span class="card__face"><img class="card__poster" width="900" height="1575" data-src="assets/posters/02.jpg" alt="02 场海报：AI 教育创新的国际经验与基础教育本土化实践 · 黎蒙"><span class="card__door" aria-hidden="true"><b class="card__door-num">02</b><span class="card__door-t">点击开门 查看工作坊详情</span><span class="card__door-sub">黎蒙 · AI 教育创新</span><span class="card__keyhole"><i></i></span></span><span class="card__top"><b>02</b><span class="card__end"><span class="card__flag">已预选</span><i class="card__sq" aria-hidden="true"></i></span></span><span class="card__body"><span class="card__name">AI 教育创新的国际经验与基础教育本土化实践</span><span class="card__who">黎蒙</span></span><span class="card__meta"><span>地点<b>C100</b></span><span>名额<b>80 人</b></span></span></span></label>
+        <label class="card card--door" id="w02"><input type="radio" name="workshop" autocomplete="off" value="02"><span class="card__face"><img class="card__poster" width="900" height="1575" data-src="assets/posters/02.jpg" alt="02 场海报：AI 教育创新的国际经验与基础教育本土化实践 · 黎蒙"><span class="card__door" aria-hidden="true"><b class="card__door-num">02</b><span class="card__door-t">点击开门 查看工作坊详情</span><span class="card__door-sub">黎蒙</span><span class="card__keyhole"><i></i></span></span><span class="card__top"><b>02</b><span class="card__end"><span class="card__flag">已预选</span><i class="card__sq" aria-hidden="true"></i></span></span><span class="card__body"><span class="card__name">AI 教育创新的国际经验与基础教育本土化实践</span><span class="card__who">黎蒙</span></span><span class="card__meta"><span>地点<b>C100</b></span><span>名额<b>80 人</b></span></span></span></label>
         <label class="card card--door" id="w03"><input type="radio" name="workshop" autocomplete="off" value="03"><span class="card__face"><img class="card__poster" width="900" height="1575" data-src="assets/posters/03.jpg" alt="03 场海报：破解学习迷宫：AI 驱动下的个性化学习空间与路线设计 · 孙成伟"><span class="card__door" aria-hidden="true"><b class="card__door-num">03</b><span class="card__door-t">点击开门 查看工作坊详情</span><span class="card__door-sub">孙成伟</span><span class="card__keyhole"><i></i></span></span><span class="card__top"><b>03</b><span class="card__end"><span class="card__flag">已预选</span><i class="card__sq" aria-hidden="true"></i></span></span><span class="card__body"><span class="card__name">破解学习迷宫：AI 驱动下的个性化学习空间与路线设计</span><span class="card__who">孙成伟</span></span><span class="card__meta"><span>地点<b>待补</b></span><span>名额<b>待补</b></span></span></span></label>
         <label class="card card--door" id="w04"><input type="radio" name="workshop" autocomplete="off" value="04"><span class="card__face"><img class="card__poster" width="900" height="1575" data-src="assets/posters/04.jpg" alt="04 场海报：从读到写，从课本到舞台：语文组如何用十二年打通「阅读—文创—项目—剧场」 · 白文婷"><span class="card__door" aria-hidden="true"><b class="card__door-num">04</b><span class="card__door-t">点击开门 查看工作坊详情</span><span class="card__door-sub">白文婷</span><span class="card__keyhole"><i></i></span></span><span class="card__top"><b>04</b><span class="card__end"><span class="card__flag">已预选</span><i class="card__sq" aria-hidden="true"></i></span></span><span class="card__body"><span class="card__name">从读到写，从课本到舞台：语文组如何用十二年打通「阅读—文创—项目—剧场」</span><span class="card__who">白文婷</span></span><span class="card__meta"><span>地点<b>待补</b></span><span>名额<b>待补</b></span></span></span></label>
         <label class="card card--door" id="w05"><input type="radio" name="workshop" autocomplete="off" value="05"><span class="card__face"><img class="card__poster" width="900" height="1575" data-src="assets/posters/05.jpg" alt="05 场海报：让数据「开口说话」：AI 驱动下的教务管理转型与助力学校教与学 · 祁镇华 · 向晶"><span class="card__door" aria-hidden="true"><b class="card__door-num">05</b><span class="card__door-t">点击开门 查看工作坊详情</span><span class="card__door-sub">祁镇华 · 向晶</span><span class="card__keyhole"><i></i></span></span><span class="card__top"><b>05</b><span class="card__end"><span class="card__flag">已预选</span><i class="card__sq" aria-hidden="true"></i></span></span><span class="card__body"><span class="card__name">让数据「开口说话」：AI 驱动下的教务管理转型与助力学校教与学</span><span class="card__who">祁镇华 · 向晶</span></span><span class="card__meta"><span>地点<b>待补</b></span><span>名额<b>待补</b></span></span></span></label>
