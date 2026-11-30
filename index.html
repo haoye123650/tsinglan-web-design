@@ -31,13 +31,6 @@
   src:url("assets/orbitron-900.woff2") format("woff2");
   font-weight:800 900;font-display:block;
 }
-/* 阿里妈妈数黑体，可免费商用。只嵌入首页这七个字 */
-@font-face{
-  font-family:"ShuTitle";
-  src:url("assets/shuhei-title.woff2") format("woff2");
-  font-weight:700;font-display:block;
-}
-
 :root{
   --ink:#04030A;
   --violet:#3B227B;
@@ -330,7 +323,7 @@ body{
   position:relative;
   display:block;
   margin:clamp(10px,2.2vw,22px) 0 0;
-  font-family:"ShuTitle","PingFang SC","Hiragino Sans GB","Heiti SC",sans-serif;
+  font-family:"PingFang SC","Hiragino Sans GB","Heiti SC",sans-serif;
   font-size:var(--tfs);
   font-weight:700;
   line-height:1;
@@ -340,76 +333,36 @@ body{
 }
 .title span{display:block}
 
-/* ---------- 流线字标：沿用原 h1 四层霓虹文字，按用户 SVG 的弧线逐字摆放。
-   坐标取自 流动title.svg 的 matrix（375 画布），字号统一，全部 em 相对单位，
-   随 --tfs 缩放；只动 transform，不触发重排。 ---------- */
+/* ---------- 流线字标：矢量版。七字轮廓取自 shuhei-title.woff2，逐字矩阵与
+   旧文字版实测一致；霓虹四层用 SVG fill/stroke/filter 复刻。
+   图形不是文本节点，微信「字体大小」倍率无法改写（同 Google logo 的 img 思路）。 ---------- */
 .title--flow{
-  /* 宽度与字号共用同一个 --tw 变量，二者永不错位（此前 width 被 max-width
-     压小、字号仍按 94vw 算，导致微信内核里「校」被 overflow-x:clip 裁掉）。
-     实测七字旋转墨迹总宽 ≈ 9.5em（含「校」scale 1.05），/9.15 留少量余量。 */
   --tw:min(88vw,760px);
-  width:var(--tw);height:3.2em;max-width:100%;
+  width:var(--tw);max-width:100%;
   margin-left:auto;margin-right:auto;
-  font-size:calc(var(--tw) / 9.15);
-  white-space:nowrap;
 }
-.title--flow i{
-  position:absolute;left:.06em;top:0;font-style:normal;line-height:1;
-  transform-origin:0 0;
-}
-/* 无 */ .title--flow i:nth-child(1){transform:translate(-.055em,1.8em) rotate(-30deg)}
-/* 限 */ .title--flow i:nth-child(2){transform:translate(1.195em,.75em) rotate(-13deg)}
-/* 可 */ .title--flow i:nth-child(3){transform:translate(2.465em,.15em) rotate(3deg)}
-/* 能 */ .title--flow i:nth-child(4){transform:translate(3.745em,.7em) rotate(17deg)}
-/* 的 */ .title--flow i:nth-child(5){transform:translate(4.995em,1.85em)}
-/* 学 */ .title--flow i:nth-child(6){transform:translate(6.345em,1.7em)}
-/* 校 */ .title--flow i:nth-child(7){transform:translate(7.695em,1.55em)}
-/* 视觉字号补偿：字体本身「可/的/学/校」墨迹略小，微放大让七字看起来一样大 */
-.title--flow i:nth-child(3){transform:translate(2.445em,.12em) rotate(3deg) scale(1.06)}
-.title--flow i:nth-child(5){transform:translate(4.965em,1.82em) scale(1.08)}
-.title--flow i:nth-child(6){transform:translate(6.305em,1.67em) scale(1.06)}
-.title--flow i:nth-child(7){transform:translate(7.645em,1.52em) scale(1.05)}
-.title--flow .title__glow,
-.title--flow .title__tube{inset:0}
-@media (max-height:680px){
-  .title--flow{--tw:min(88vw,620px);height:3.1em}
-}
-
-.title__glow,
-.title__tube{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  user-select:none;
-}
+.title__svg{display:block;width:100%;height:auto;overflow:visible}
+.title__svg .title__glow,
+.title__svg .title__tube,
+.title__svg .title__base{position:static}
 .title__glow{
-  z-index:0;
-  color:#FF6FB5;
-  filter:blur(.16em);
+  fill:#FF6FB5;
+  filter:blur(0.16px);
   opacity:.7;
   animation:neonBreath 3.6s ease-in-out infinite;
 }
-.title__tube{z-index:1;color:transparent;opacity:.9}
-.title__tube--pink{
-  -webkit-text-stroke:.045em #FF6FB5;
-  transform:translate(-.06em,0);
-}
-.title__tube--ice{
-  -webkit-text-stroke:.045em #9FD3EC;
-  transform:translate(.06em,0);
-}
+.title__tube{fill:none;opacity:.9}
+.title__tube--pink{stroke:#FF6FB5;stroke-width:.045;transform:translate(-0.06px,0);filter:blur(0.05px)}
+.title__tube--ice{stroke:#9FD3EC;stroke-width:.045;transform:translate(0.06px,0)}
 .title__base{
-  position:relative;
-  z-index:2;
-  color:#F7FEFF;
-  -webkit-text-stroke:.028em #9FD3EC;
-  paint-order:stroke fill;
-  text-shadow:
-    0 0 .06em #fff,
-    0 0 .18em #9FD3EC,
-    0 0 .42em #FF6FB5,
-    0 0 .7em rgba(255,46,154,.55);
+  fill:#F7FEFF;
+  stroke:#9FD3EC;stroke-width:.028;paint-order:stroke fill;
+  filter:drop-shadow(0 0 0.06px #fff) drop-shadow(0 0 0.18px #9FD3EC) drop-shadow(0 0 0.42px #FF6FB5) drop-shadow(0 0 0.7px rgba(255,46,154,.55));
 }
+@media (max-height:680px){
+  .title--flow{--tw:min(88vw,620px)}
+}
+
 @keyframes neonBreath{
   0%,100%{opacity:.62}
   50%{opacity:.95}
@@ -834,10 +787,14 @@ body{
     </svg>
 
     <h1 class="title title--flow in in3">
-      <span class="title__glow" aria-hidden="true"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
-      <span class="title__tube title__tube--pink" aria-hidden="true"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
-      <span class="title__tube title__tube--ice" aria-hidden="true"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
-      <span class="title__base"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
+      <!-- 字标为矢量图形（同 Google logo 思路）：微信字号倍率只作用于文本，改不到 SVG -->
+      <svg class="title__svg" viewBox="-0.097 0.049 8.858 2.843" role="img" aria-label="无限可能的学校" focusable="false">
+        <defs><path id="tg1" d="M0.3688 2.434Q0.5122 2.2485 0.4952 2.025L0.2233 2.182L0.1588 2.0703L0.4688 1.8913Q0.445 1.8081 0.3986 1.7217L0.1042 1.8917L0.0397 1.78L0.7464 1.372L0.8109 1.4837L0.5129 1.6557Q0.5568 1.7377 0.5866 1.8233L0.9382 1.6203L1.0027 1.732L0.7602 1.872L0.9057 2.124L1.1569 1.979L1.2214 2.0908L0.8577 2.3008L0.6477 1.937L0.6191 1.9535Q0.6717 2.2707 0.4453 2.5665Z"/><path id="tg2" d="M1.2645 0.7442 1.5889 0.6693Q1.6135 0.7755 1.62 0.8659Q1.6264 0.9562 1.616 1.0531Q1.6901 1.1386 1.7137 1.2409Q1.7367 1.3403 1.7098 1.446L1.5792 1.4762Q1.5999 1.4191 1.6041 1.3683Q1.6083 1.3176 1.5968 1.2679Q1.5853 1.2182 1.5593 1.1744Q1.5333 1.1307 1.4894 1.0874Q1.506 0.9502 1.4911 0.8233L1.416 0.8406L1.5875 1.5831L1.4647 1.6114ZM1.6075 0.6609 2.0908 0.5493 2.1992 1.019 2.0092 1.0629Q2.0481 1.1555 2.1158 1.2086L2.1447 1.0583L2.2567 1.0324L2.2235 1.2043L2.1378 1.2241Q2.2083 1.2714 2.3061 1.2817L2.338 1.42Q2.1656 1.4065 2.0515 1.3169Q1.9374 1.2272 1.8865 1.0912L1.8397 1.102L1.9036 1.3787L1.9942 1.3578L2.023 1.4825L1.8086 1.532ZM2.0471 0.9289 2.0336 0.8704 1.7988 0.9247 1.8123 0.9831ZM2.007 0.7555 1.9935 0.697 1.7587 0.7512 1.7722 0.8097Z"/><path id="tg3" d="M3.0848 0.4083 3.0582 0.9164 2.5458 0.8895 2.5725 0.3814ZM2.4881 0.1488 3.4577 0.1996 3.4505 0.3362 3.3606 0.3314 3.3191 1.1232 3.0248 1.1078 3.032 0.9713 3.1897 0.9795 3.224 0.3243 2.4809 0.2853ZM2.9298 0.7738 2.9422 0.5377 2.7008 0.5251 2.6884 0.7611Z"/><path id="tg4" d="M3.7073 1.0628 4.1242 1.1903 3.9658 1.7086 3.8453 1.6718 3.8727 1.5819 3.6968 1.5281 3.6693 1.618 3.5488 1.5811ZM3.7373 0.8963 3.7822 0.9101 3.9422 0.7561 4.0866 0.8003 3.9266 0.9542 4.05 0.9919 4.0517 0.8733 4.1732 0.9104 4.1689 1.1538 3.7022 1.0111ZM3.904 1.4796 3.921 1.4241 3.745 1.3703 3.7281 1.4258ZM3.9523 1.3218 3.9701 1.2634 3.7941 1.2096 3.7763 1.268ZM4.1604 1.2976 4.2838 1.3353 4.2493 1.4481Q4.3699 1.4505 4.5053 1.4281L4.4667 1.5544Q4.343 1.5761 4.2128 1.5677L4.1923 1.6346L4.4304 1.7074L4.3927 1.8308L4.0312 1.7203ZM4.292 0.8672 4.4154 0.905 4.3797 1.0216Q4.4968 1.025 4.6346 1.0054L4.5971 1.1278Q4.4756 1.1492 4.3437 1.1392L4.3285 1.189L4.5667 1.2618L4.5298 1.3823L4.1683 1.2718Z"/><path id="tg5" d="M5.1562 1.9204 5.1702 1.8146H5.3117L5.2976 1.9204H5.4488V2.1764Q5.5223 1.9993 5.5309 1.8092H5.6756Q5.6746 1.8589 5.667 1.9204H5.9748V2.792H5.7296V2.6516H5.8355V2.0587H5.6422Q5.6216 2.144 5.5914 2.211H5.4488V2.7769H5.033V1.9204ZM5.3138 2.644V2.4064H5.168V2.644ZM5.3138 2.2768V2.0533H5.168V2.2768ZM5.6843 2.2358 5.7523 2.4993H5.6098L5.5417 2.2358Z"/><path id="tg6" d="M6.3633 1.7834H6.5011L6.4566 1.6594H6.6018L6.6463 1.7834H6.7809L6.7364 1.6594H6.8816L6.9262 1.7834H7.0258L7.0703 1.6594H7.2134L7.1689 1.7834H7.3067V2.0113H7.1689V2.0039Q7.0926 2.1194 6.9972 2.2233H7.3131V2.3548H6.9474V2.624H6.6474V2.4979H6.8074V2.3548H6.358V2.2233H6.8318Q6.8785 2.1767 6.9315 2.1184H6.4979V2.0113H6.3633ZM7.1689 1.9912V1.9106H6.5011V1.9912Z"/><path id="tg7" d="M8.6614 2.4745Q8.484 2.4115 8.3727 2.318Q8.2614 2.4136 8.087 2.4755V2.3296Q8.1952 2.2886 8.2666 2.2309Q8.1753 2.1143 8.1479 1.9463H8.276Q8.3034 2.0629 8.3705 2.1469Q8.4356 2.066 8.464 1.9463H8.5931Q8.5679 2.1122 8.4777 2.2298Q8.5533 2.2897 8.6614 2.3296ZM7.6796 2.4104Q7.7027 2.296 7.709 2.171Q7.7153 2.0461 7.7153 1.8665V1.8014H7.8266L7.8277 2.0083Q7.8277 2.1248 7.8214 2.2219Q7.8151 2.3191 7.7983 2.4104ZM7.6986 1.6282H7.8434V1.5148H7.982V1.6282H8.0797V1.7584H7.9841V1.8781L8.0587 1.9379V2.0965L7.9841 2.0366V2.465H7.8497V1.7584H7.6986ZM8.086 1.8098 8.3149 1.7374V1.8665L8.086 1.939ZM8.0976 1.583H8.3055V1.499H8.442V1.583H8.6394V1.7153H8.0976ZM8.423 1.7374 8.6519 1.8098V1.939L8.423 1.8665Z"/></defs>
+        <g class="title__glow" aria-hidden="true"><use href="#tg1"/><use href="#tg2"/><use href="#tg3"/><use href="#tg4"/><use href="#tg5"/><use href="#tg6"/><use href="#tg7"/></g>
+        <g class="title__tube title__tube--pink" aria-hidden="true"><use href="#tg1"/><use href="#tg2"/><use href="#tg3"/><use href="#tg4"/><use href="#tg5"/><use href="#tg6"/><use href="#tg7"/></g>
+        <g class="title__tube title__tube--ice" aria-hidden="true"><use href="#tg1"/><use href="#tg2"/><use href="#tg3"/><use href="#tg4"/><use href="#tg5"/><use href="#tg6"/><use href="#tg7"/></g>
+        <g class="title__base"><use href="#tg1"/><use href="#tg2"/><use href="#tg3"/><use href="#tg4"/><use href="#tg5"/><use href="#tg6"/><use href="#tg7"/></g>
+      </svg>
     </h1>
 
     <div class="spec in in4" aria-hidden="true">
@@ -979,66 +936,6 @@ body{
   draw(0);
 })();
 </script>
-<script>
-/* 流线标题自适配：微信内置浏览器会在页面加载后二次调整布局视口
-   （工具栏收合/字号适配），vw 口径随之变化，纯 CSS 算出的字号在该内核
-   下可能整体偏大，「校」被 overflow-x:clip 裁掉。这里实测七字墨迹的
-   屏幕坐标，只要超出安全区就按比例微缩字号，缩到装下为止。
-   触发时机：字体就绪 / resize / visualViewport resize / pageshow，
-   另加前 4 秒每秒一次的兜底复查（微信的二次布局发生在 load 之后）。
-   每次只是几个 getBoundingClientRect + 一次内联 font-size 写入，
-   无动画无循环渲染，不影响流畅性。 */
-(function(){
-  var t = document.querySelector('.title--flow');
-  if(!t) return;
-  function fit(){
-    /* 先测当前墨迹（含微信内核放大量），不能先清内联字号，
-       否则放大量被洗掉、永远测出「装得下」 */
-    var is = t.querySelectorAll('.title__base i');
-    if(!is.length) return;
-    var minL = Infinity, maxR = -Infinity;
-    for(var k = 0; k < is.length; k++){
-      var b = is[k].getBoundingClientRect();
-      if(b.width && b.left < minL) minL = b.left;
-      if(b.width && b.right > maxR) maxR = b.right;
-    }
-    if(maxR <= minL) return;
-    var vw = document.documentElement.clientWidth || window.innerWidth;
-    var safe = vw * .015;                  /* 两侧各留 1.5% 屏宽给光晕 */
-    var ink = maxR - minL;
-    var avail = vw - safe * 2;
-    if(ink > avail || minL < safe || maxR > vw - safe){
-      var fs = parseFloat(getComputedStyle(t).fontSize);
-      /* 一步居中收敛：s 使墨迹中心落到屏心且宽度不超可用宽，避免边界振荡 */
-      var s = Math.min(avail / ink, (vw - 2 * safe) / (2 * maxR - vw), (vw - 2 * safe) / (vw - 2 * minL));
-      t.style.fontSize = (fs * Math.min(s, 1) * .995).toFixed(2) + 'px';
-    }else if(t.style.fontSize){
-      /* 已装下：若之前缩过字，回 CSS 基准再测一次，避免永久偏小 */
-      t.style.fontSize = '';
-      minL = Infinity; maxR = -Infinity;
-      for(var j = 0; j < is.length; j++){
-        var r = is[j].getBoundingClientRect();
-        if(r.width && r.left < minL) minL = r.left;
-        if(r.width && r.right > maxR) maxR = r.right;
-      }
-      if(maxR - minL > avail || minL < safe || maxR > vw - safe){
-        var f2 = parseFloat(getComputedStyle(t).fontSize);
-        var o2 = Math.max(maxR - (vw - safe), safe - minL, 0);
-        var s2 = Math.min(avail / (maxR - minL), (maxR - minL - o2) / (maxR - minL));
-        t.style.fontSize = (f2 * s2 * .995).toFixed(2) + 'px';
-      }
-    }
-  }
-  function schedule(){ requestAnimationFrame(fit); }
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  window.addEventListener('resize', schedule, {passive:true});
-  window.addEventListener('pageshow', schedule, {passive:true});
-  if(window.visualViewport) visualViewport.addEventListener('resize', schedule, {passive:true});
-  /* 微信二次布局兜底：前 4 秒每秒复查一次，之后完全静止 */
-  var n = 0, iv = setInterval(function(){
-    fit(); if(++n >= 4) clearInterval(iv);
-  }, 1000);
-})();
-</script>
+
 </body>
 </html>
