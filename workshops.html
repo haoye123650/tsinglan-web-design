@@ -264,9 +264,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   transform-origin:right center;
   transition:transform .7s cubic-bezier(.6,0,.32,1);
   backface-visibility:hidden;
-  /* 门面版式与海报同坐标：编号对海报左上编号、姓名对海报姓名行，开门瞬间文字对齐 */
-  container-type:inline-size;
-  display:block;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
 }
 .card--door.is-open .card__door{transform:perspective(900px) rotateY(104deg)}
 /* 门板装饰：内框线 + 场次编号 + 提示 */
@@ -274,14 +272,16 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   content:"";position:absolute;inset:12px;border:1px solid rgba(255,217,168,.28);border-radius:20px;pointer-events:none;
 }
 .card__door-num{
-  position:absolute;left:7.5%;top:5%;
-  font-family:var(--font-led);font-size:5.4cqw;font-weight:700;line-height:1;
-  color:rgba(255,217,168,.85);letter-spacing:.04em;
+  font-family:var(--font-led);font-size:clamp(72px,24vw,120px);font-weight:900;line-height:.9;
+  color:rgba(255,217,168,.5);letter-spacing:-.06em;
 }
-.card__door-t{position:absolute;left:0;right:0;top:57%;text-align:center;color:#FFD9A8;font-size:12px;font-weight:600;letter-spacing:.14em;text-indent:.14em}
-.card__door-sub{
-  position:absolute;left:14.2%;top:17.6%;max-width:80%;
-  color:rgba(255,217,168,.85);font-size:4.6cqw;font-weight:700;line-height:1.1;letter-spacing:.06em;
+.card__door-t{color:#FFD9A8;font-size:12px;font-weight:600;letter-spacing:.14em;text-indent:.14em}
+.card__door-sub{color:rgba(255,217,168,.6);font-size:11px;letter-spacing:.14em;padding:0 18px;text-align:center}
+/* 门上的工作坊名：姓名行下一行，两行截断，保持门面居中构图 */
+.card__door-title{
+  color:rgba(255,217,168,.78);font-size:13px;font-weight:600;line-height:1.55;letter-spacing:.05em;
+  padding:0 26px;text-align:center;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 /* 门开后预选标记：海报右上角一枚金框角标（原卡内标记被海报盖住） */
 .card__pick{
@@ -675,6 +675,16 @@ cards.forEach(function(c){
       openAllDoors(c);
     }
   });
+});
+/* 门上的工作坊名与卡片标题保持同一份文案：从 .card__name 克隆，改标题只需改一处。 */
+cards.forEach(function(c){
+  var door = c.querySelector('.card__door');
+  var name = c.querySelector('.card__name');
+  if (!door || !name) return;
+  var t = document.createElement('span');
+  t.className = 'card__door-title';
+  t.textContent = name.textContent;
+  door.appendChild(t);
 });
 })();
 </script>
