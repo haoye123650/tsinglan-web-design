@@ -308,7 +308,7 @@ body{
 .ret{
   position:absolute;
   left:50%;top:41%;
-  width:calc(min(94vw,760px) * .94);
+  width:calc(var(--tw, min(88vw,760px)) * 1.06);
   height:auto;
   transform:translate3d(-50%,-50%,0);
   z-index:-1;
@@ -344,14 +344,17 @@ body{
    坐标取自 流动title.svg 的 matrix（375 画布），字号统一，全部 em 相对单位，
    随 --tfs 缩放；只动 transform，不触发重排。 ---------- */
 .title--flow{
-  width:min(94vw,760px);height:3.2em;max-width:100%;
+  /* 宽度与字号共用同一个 --tw 变量，二者永不错位（此前 width 被 max-width
+     压小、字号仍按 94vw 算，导致微信内核里「校」被 overflow-x:clip 裁掉）。
+     实测七字旋转墨迹总宽 ≈ 9.5em（含「校」scale 1.05），/9.15 留少量余量。 */
+  --tw:min(88vw,760px);
+  width:var(--tw);height:3.2em;max-width:100%;
   margin-left:auto;margin-right:auto;
-  /* 七字墨迹固定约 8.79em 宽：字号=容器宽/8.8，任何机型都恰好铺满、居中不偏 */
-  font-size:calc(min(94vw,760px)/8.8);
+  font-size:calc(var(--tw) / 9.15);
   white-space:nowrap;
 }
 .title--flow i{
-  position:absolute;left:0;top:0;font-style:normal;line-height:1;
+  position:absolute;left:.06em;top:0;font-style:normal;line-height:1;
   transform-origin:0 0;
 }
 /* 无 */ .title--flow i:nth-child(1){transform:translate(-.055em,1.8em) rotate(-30deg)}
@@ -369,7 +372,7 @@ body{
 .title--flow .title__glow,
 .title--flow .title__tube{inset:0}
 @media (max-height:680px){
-  .title--flow{width:min(94vw,620px);font-size:calc(min(94vw,620px)/8.8);height:3.1em}
+  .title--flow{--tw:min(88vw,620px);height:3.1em}
 }
 
 .title__glow,
@@ -693,7 +696,7 @@ body{
   .title{margin-top:8px}
   .tip{margin-top:11px}
   .core{--tfs:clamp(1.85rem,11.8vw,5.6rem);--lw:min(80vw,860px)}
-  .ret{width:calc(min(94vw,620px) * .94)}
+  .ret{width:calc(min(88vw,620px) * 1.06)}
   .data{padding-top:8px}
   /* 矮屏把合作方 lockup 整体收一档，别跟字标抢高度 */
   .brands{gap:6px}
