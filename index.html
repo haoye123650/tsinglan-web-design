@@ -978,5 +978,51 @@ body{
   draw(0);
 })();
 </script>
+<script>
+/* 流线标题自适配：微信内置浏览器会在页面加载后二次调整布局视口
+   （工具栏收合/字号适配），vw 口径随之变化，纯 CSS 算出的字号在该内核
+   下可能整体偏大，「校」被 overflow-x:clip 裁掉。这里实测七字墨迹的
+   屏幕坐标，只要超出安全区就按比例微缩字号，缩到装下为止。
+   触发时机：字体就绪 / resize / visualViewport resize / pageshow，
+   另加前 4 秒每秒一次的兜底复查（微信的二次布局发生在 load 之后）。
+   每次只是几个 getBoundingClientRect + 一次内联 font-size 写入，
+   无动画无循环渲染，不影响流畅性。 */
+(function(){
+  var t = document.querySelector('.title--flow');
+  if(!t) return;
+  function fit(){
+    t.style.fontSize = '';                 /* 回到 CSS 基准值再测 */
+    var is = t.querySelectorAll('.title__base i');
+    if(!is.length) return;
+    var minL = Infinity, maxR = -Infinity;
+    for(var k = 0; k < is.length; k++){
+      var b = is[k].getBoundingClientRect();
+      if(b.width && b.left < minL) minL = b.left;
+      if(b.width && b.right > maxR) maxR = b.right;
+    }
+    if(maxR <= minL) return;
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var safe = vw * .015;                  /* 两侧各留 1.5% 屏宽给光晕 */
+    var ink = maxR - minL;
+    var avail = vw - safe * 2;
+    if(ink > avail || minL < safe || maxR > vw - safe){
+      var fs = parseFloat(getComputedStyle(t).fontSize);
+      /* 以可用宽/实际墨迹缩放；同时兼顾左右越界量 */
+      var over = Math.max(maxR - (vw - safe), safe - minL, 0);
+      var scale = Math.min(avail / ink, (ink - over) / ink);
+      t.style.fontSize = (fs * scale * .995).toFixed(2) + 'px';
+    }
+  }
+  function schedule(){ requestAnimationFrame(fit); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  window.addEventListener('resize', schedule, {passive:true});
+  window.addEventListener('pageshow', schedule, {passive:true});
+  if(window.visualViewport) visualViewport.addEventListener('resize', schedule, {passive:true});
+  /* 微信二次布局兜底：前 4 秒每秒复查一次，之后完全静止 */
+  var n = 0, iv = setInterval(function(){
+    fit(); if(++n >= 4) clearInterval(iv);
+  }, 1000);
+})();
+</script>
 </body>
 </html>
