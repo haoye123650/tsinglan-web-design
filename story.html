@@ -30,7 +30,7 @@
 @media (min-width:390px){:root{--pad:20px}}
 @media (min-width:768px){:root{--pad:28px}}
 *,*::before,*::after{box-sizing:border-box}
-html{background:#3B374C;color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding-top:68px;scroll-padding-bottom:140px;overscroll-behavior-x:none}
+html{background:#3B374C;color-scheme:dark;-webkit-text-size-adjust:none;text-size-adjust:none;scroll-padding-top:68px;scroll-padding-bottom:140px;overscroll-behavior-x:none}
 html,body{margin:0;padding:0}
 body{
   background:#3B374C;color:#FFD9A8;font-family:var(--font-cn);
@@ -195,6 +195,7 @@ body{
   .toc a:hover{color:#FFE0B0}
 }
 </style>
+<script>/* 微信「设置-字体大小」会经内核文字自动放大改写网页字号；本站版式按屏宽设计，用官方桥接把系数锁回标准，CSS text-size-adjust:none 为第一道保险 */(function(){function lock(){try{WeixinJSBridge.call("setFontSizeCallback",{fontSize:"2"})}catch(e){}}if(window.WeixinJSBridge){lock()}else{document.addEventListener("WeixinJSBridgeReady",lock,false)}})();</script>
 </head>
 <body>
 

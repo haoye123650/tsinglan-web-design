@@ -50,7 +50,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--night)}
+html{-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--night)}
 body{
   position:fixed;inset:0;
   overflow:hidden;
@@ -388,6 +388,7 @@ canvas{
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
 </style>
+<script>/* 微信「设置-字体大小」会经内核文字自动放大改写网页字号；本站版式按屏宽设计，用官方桥接把系数锁回标准，CSS text-size-adjust:none 为第一道保险 */(function(){function lock(){try{WeixinJSBridge.call("setFontSizeCallback",{fontSize:"2"})}catch(e){}}if(window.WeixinJSBridge){lock()}else{document.addEventListener("WeixinJSBridgeReady",lock,false)}})();</script>
 </head>
 <body>
 

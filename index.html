@@ -63,7 +63,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--ink);overflow-x:clip;overflow-y:auto}
+html{-webkit-text-size-adjust:none;text-size-adjust:none;background:var(--ink);overflow-x:clip;overflow-y:auto}
 body{
   background:var(--ink);
   color:var(--paper);
@@ -755,6 +755,7 @@ body{
   .gridfloor{animation:none}
 }
 </style>
+<script>/* 微信「设置-字体大小」会经内核文字自动放大改写网页字号；本站版式按屏宽设计，用官方桥接把系数锁回标准，CSS text-size-adjust:none 为第一道保险 */(function(){function lock(){try{WeixinJSBridge.call("setFontSizeCallback",{fontSize:"2"})}catch(e){}}if(window.WeixinJSBridge){lock()}else{document.addEventListener("WeixinJSBridgeReady",lock,false)}})();</script>
 </head>
 <body>
 
@@ -991,7 +992,8 @@ body{
   var t = document.querySelector('.title--flow');
   if(!t) return;
   function fit(){
-    t.style.fontSize = '';                 /* 回到 CSS 基准值再测 */
+    /* 先测当前墨迹（含微信内核放大量），不能先清内联字号，
+       否则放大量被洗掉、永远测出「装得下」 */
     var is = t.querySelectorAll('.title__base i');
     if(!is.length) return;
     var minL = Infinity, maxR = -Infinity;
@@ -1007,10 +1009,24 @@ body{
     var avail = vw - safe * 2;
     if(ink > avail || minL < safe || maxR > vw - safe){
       var fs = parseFloat(getComputedStyle(t).fontSize);
-      /* 以可用宽/实际墨迹缩放；同时兼顾左右越界量 */
-      var over = Math.max(maxR - (vw - safe), safe - minL, 0);
-      var scale = Math.min(avail / ink, (ink - over) / ink);
-      t.style.fontSize = (fs * scale * .995).toFixed(2) + 'px';
+      /* 一步居中收敛：s 使墨迹中心落到屏心且宽度不超可用宽，避免边界振荡 */
+      var s = Math.min(avail / ink, (vw - 2 * safe) / (2 * maxR - vw), (vw - 2 * safe) / (vw - 2 * minL));
+      t.style.fontSize = (fs * Math.min(s, 1) * .995).toFixed(2) + 'px';
+    }else if(t.style.fontSize){
+      /* 已装下：若之前缩过字，回 CSS 基准再测一次，避免永久偏小 */
+      t.style.fontSize = '';
+      minL = Infinity; maxR = -Infinity;
+      for(var j = 0; j < is.length; j++){
+        var r = is[j].getBoundingClientRect();
+        if(r.width && r.left < minL) minL = r.left;
+        if(r.width && r.right > maxR) maxR = r.right;
+      }
+      if(maxR - minL > avail || minL < safe || maxR > vw - safe){
+        var f2 = parseFloat(getComputedStyle(t).fontSize);
+        var o2 = Math.max(maxR - (vw - safe), safe - minL, 0);
+        var s2 = Math.min(avail / (maxR - minL), (maxR - minL - o2) / (maxR - minL));
+        t.style.fontSize = (f2 * s2 * .995).toFixed(2) + 'px';
+      }
     }
   }
   function schedule(){ requestAnimationFrame(fit); }
