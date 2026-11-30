@@ -31,6 +31,13 @@
   src:url("assets/orbitron-900.woff2") format("woff2");
   font-weight:800 900;font-display:block;
 }
+/* 阿里妈妈数黑体，可免费商用。只嵌入首页这七个字 */
+@font-face{
+  font-family:"ShuTitle";
+  src:url("assets/shuhei-title.woff2") format("woff2");
+  font-weight:700;font-display:block;
+}
+
 :root{
   --ink:#04030A;
   --violet:#3B227B;
@@ -323,7 +330,7 @@ body{
   position:relative;
   display:block;
   margin:clamp(10px,2.2vw,22px) 0 0;
-  font-family:"PingFang SC","Hiragino Sans GB","Heiti SC",sans-serif;
+  font-family:"ShuTitle","PingFang SC","Hiragino Sans GB","Heiti SC",sans-serif;
   font-size:var(--tfs);
   font-weight:700;
   line-height:1;
@@ -333,19 +340,79 @@ body{
 }
 .title span{display:block}
 
-/* ---------- 流线字标：矢量版。七字轮廓取自 shuhei-title.woff2，逐字矩阵与
-   旧文字版实测一致；霓虹四层用 SVG fill/stroke/filter 复刻。
-   图形不是文本节点，微信「字体大小」倍率无法改写（同 Google logo 的 img 思路）。 ---------- */
+/* ---------- 流线字标：沿用原 h1 四层霓虹文字，按用户 SVG 的弧线逐字摆放。
+   坐标取自 流动title.svg 的 matrix（375 画布），字号统一，全部 em 相对单位，
+   随 --tfs 缩放；只动 transform，不触发重排。 ---------- */
 .title--flow{
+  /* 宽度与字号共用同一个 --tw 变量，二者永不错位（此前 width 被 max-width
+     压小、字号仍按 94vw 算，导致微信内核里「校」被 overflow-x:clip 裁掉）。
+     实测七字旋转墨迹总宽 ≈ 9.5em（含「校」scale 1.05），/9.15 留少量余量。 */
   --tw:min(88vw,760px);
-  width:var(--tw);max-width:100%;
+  width:var(--tw);height:3.2em;max-width:100%;
   margin-left:auto;margin-right:auto;
+  font-size:calc(var(--tw) / 9.15);
+  white-space:nowrap;
 }
-.title__img{display:block;width:100%;height:auto;animation:neonBreath 3.6s ease-in-out infinite}
-/* 呼吸只动透明度（合成器层），不碰 filter——老内核滤镜不可靠，光晕已烘焙进 PNG */
+.title--flow i{
+  position:absolute;left:.06em;top:0;font-style:normal;line-height:1;
+  transform-origin:0 0;
+}
+/* 无 */ .title--flow i:nth-child(1){transform:translate(-.055em,1.8em) rotate(-30deg)}
+/* 限 */ .title--flow i:nth-child(2){transform:translate(1.195em,.75em) rotate(-13deg)}
+/* 可 */ .title--flow i:nth-child(3){transform:translate(2.465em,.15em) rotate(3deg)}
+/* 能 */ .title--flow i:nth-child(4){transform:translate(3.745em,.7em) rotate(17deg)}
+/* 的 */ .title--flow i:nth-child(5){transform:translate(4.995em,1.85em)}
+/* 学 */ .title--flow i:nth-child(6){transform:translate(6.345em,1.7em)}
+/* 校 */ .title--flow i:nth-child(7){transform:translate(7.695em,1.55em)}
+/* 视觉字号补偿：字体本身「可/的/学/校」墨迹略小，微放大让七字看起来一样大 */
+.title--flow i:nth-child(3){transform:translate(2.445em,.12em) rotate(3deg) scale(1.06)}
+.title--flow i:nth-child(5){transform:translate(4.965em,1.82em) scale(1.08)}
+.title--flow i:nth-child(6){transform:translate(6.305em,1.67em) scale(1.06)}
+.title--flow i:nth-child(7){transform:translate(7.645em,1.52em) scale(1.05)}
+.title--flow .title__glow,
+.title--flow .title__tube{inset:0}
+@media (max-height:680px){
+  .title--flow{--tw:min(88vw,620px);height:3.1em}
+}
+
+.title__glow,
+.title__tube{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  user-select:none;
+}
+.title__glow{
+  z-index:0;
+  color:#FF6FB5;
+  filter:blur(.16em);
+  opacity:.7;
+  animation:neonBreath 3.6s ease-in-out infinite;
+}
+.title__tube{z-index:1;color:transparent;opacity:.9}
+.title__tube--pink{
+  -webkit-text-stroke:.045em #FF6FB5;
+  transform:translate(-.06em,0);
+}
+.title__tube--ice{
+  -webkit-text-stroke:.045em #9FD3EC;
+  transform:translate(.06em,0);
+}
+.title__base{
+  position:relative;
+  z-index:2;
+  color:#F7FEFF;
+  -webkit-text-stroke:.028em #9FD3EC;
+  paint-order:stroke fill;
+  text-shadow:
+    0 0 .06em #fff,
+    0 0 .18em #9FD3EC,
+    0 0 .42em #FF6FB5,
+    0 0 .7em rgba(255,46,154,.55);
+}
 @keyframes neonBreath{
-  0%,100%{opacity:.82}
-  50%{opacity:1}
+  0%,100%{opacity:.62}
+  50%{opacity:.95}
 }
 
 /* 字标下方的 slogan 线：这句是品牌主标语，给足分量，别读成技术标签 */
@@ -683,7 +750,7 @@ body{
     transition-duration:.001ms !important;
   }
   .in{opacity:1;transform:none}
-  .title__img{animation:none}
+  .title__glow{animation:none;opacity:.8}
   .scan::after{display:none}
   .gridfloor{animation:none}
 }
@@ -767,7 +834,10 @@ body{
     </svg>
 
     <h1 class="title title--flow in in3">
-      <img class="title__img" src="assets/title-neon.png" width="1520" height="657" alt="无限可能的学校">
+      <span class="title__glow" aria-hidden="true"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
+      <span class="title__tube title__tube--pink" aria-hidden="true"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
+      <span class="title__tube title__tube--ice" aria-hidden="true"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
+      <span class="title__base"><i>无</i><i>限</i><i>可</i><i>能</i><i>的</i><i>学</i><i>校</i></span>
     </h1>
 
     <div class="spec in in4" aria-hidden="true">
@@ -909,6 +979,66 @@ body{
   draw(0);
 })();
 </script>
-
+<script>
+/* 流线标题自适配：微信内置浏览器会在页面加载后二次调整布局视口
+   （工具栏收合/字号适配），vw 口径随之变化，纯 CSS 算出的字号在该内核
+   下可能整体偏大，「校」被 overflow-x:clip 裁掉。这里实测七字墨迹的
+   屏幕坐标，只要超出安全区就按比例微缩字号，缩到装下为止。
+   触发时机：字体就绪 / resize / visualViewport resize / pageshow，
+   另加前 4 秒每秒一次的兜底复查（微信的二次布局发生在 load 之后）。
+   每次只是几个 getBoundingClientRect + 一次内联 font-size 写入，
+   无动画无循环渲染，不影响流畅性。 */
+(function(){
+  var t = document.querySelector('.title--flow');
+  if(!t) return;
+  function fit(){
+    /* 先测当前墨迹（含微信内核放大量），不能先清内联字号，
+       否则放大量被洗掉、永远测出「装得下」 */
+    var is = t.querySelectorAll('.title__base i');
+    if(!is.length) return;
+    var minL = Infinity, maxR = -Infinity;
+    for(var k = 0; k < is.length; k++){
+      var b = is[k].getBoundingClientRect();
+      if(b.width && b.left < minL) minL = b.left;
+      if(b.width && b.right > maxR) maxR = b.right;
+    }
+    if(maxR <= minL) return;
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var safe = vw * .015;                  /* 两侧各留 1.5% 屏宽给光晕 */
+    var ink = maxR - minL;
+    var avail = vw - safe * 2;
+    if(ink > avail || minL < safe || maxR > vw - safe){
+      var fs = parseFloat(getComputedStyle(t).fontSize);
+      /* 一步居中收敛：s 使墨迹中心落到屏心且宽度不超可用宽，避免边界振荡 */
+      var s = Math.min(avail / ink, (vw - 2 * safe) / (2 * maxR - vw), (vw - 2 * safe) / (vw - 2 * minL));
+      t.style.fontSize = (fs * Math.min(s, 1) * .995).toFixed(2) + 'px';
+    }else if(t.style.fontSize){
+      /* 已装下：若之前缩过字，回 CSS 基准再测一次，避免永久偏小 */
+      t.style.fontSize = '';
+      minL = Infinity; maxR = -Infinity;
+      for(var j = 0; j < is.length; j++){
+        var r = is[j].getBoundingClientRect();
+        if(r.width && r.left < minL) minL = r.left;
+        if(r.width && r.right > maxR) maxR = r.right;
+      }
+      if(maxR - minL > avail || minL < safe || maxR > vw - safe){
+        var f2 = parseFloat(getComputedStyle(t).fontSize);
+        var o2 = Math.max(maxR - (vw - safe), safe - minL, 0);
+        var s2 = Math.min(avail / (maxR - minL), (maxR - minL - o2) / (maxR - minL));
+        t.style.fontSize = (f2 * s2 * .995).toFixed(2) + 'px';
+      }
+    }
+  }
+  function schedule(){ requestAnimationFrame(fit); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  window.addEventListener('resize', schedule, {passive:true});
+  window.addEventListener('pageshow', schedule, {passive:true});
+  if(window.visualViewport) visualViewport.addEventListener('resize', schedule, {passive:true});
+  /* 微信二次布局兜底：前 4 秒每秒复查一次，之后完全静止 */
+  var n = 0, iv = setInterval(function(){
+    fit(); if(++n >= 4) clearInterval(iv);
+  }, 1000);
+})();
+</script>
 </body>
 </html>
