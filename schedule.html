@@ -114,6 +114,10 @@ body{background:#403326;color:#FFD9A8;font-family:var(--font-cn);padding-bottom:
 .wifi__copy:active{background:rgba(159,211,236,.28)}
 .wifi__copy.is-ok{border-color:#FFD9A8;color:#FFD9A8;background:rgba(255,217,168,.14)}
 @media (max-width:360px){.wifi{padding:10px 12px;gap:6px 10px}.wifi__txt{font-size:14px}}
+/* 校园参访集合点实景照片：圆角金边小卡，点按可看原图 */
+.ev__photo{display:block;margin:10px 0 2px;max-width:560px}
+.ev__photo img{display:block;width:100%;height:auto;border:1px solid rgba(255,217,168,.45);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+.ev__photo figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;letter-spacing:.03em;color:rgba(255,217,168,.66)}
 /* ---------- 时间轨 ---------- */
 .tl{position:relative;list-style:none;margin:16px 0 0;padding:0}
 .tl::before{content:"";position:absolute;left:80px;top:16px;bottom:16px;width:1px;background:linear-gradient(180deg,rgba(159,211,236,.7),rgba(199,155,110,.18))}
@@ -332,7 +336,14 @@ time span{display:block;margin-top:4px;font-family:var(--font-cn);font-size:14px
       <li class="ev">
         <div class="sum">
           <time datetime="2026-12-05T12:35">12:35<span>水木剧场</span></time>
-          <span class="ev__main"><strong>校园参访</strong><em>水木剧场门口 寻牌集合</em></span>
+          <span class="ev__main"><strong>校园参访</strong><em>水木剧场门口 寻牌集合</em>
+            <figure class="ev__photo">
+              <a href="assets/tour-meetpoint.webp" target="_blank" rel="noopener">
+                <img src="assets/tour-meetpoint.webp" width="1120" height="747" alt="校园参观集合点：元任楼前 I love TLS 标志牌处" loading="lazy">
+              </a>
+              <figcaption>集合点实景 · 认准「I ❤ TLS」标志牌（点图可放大）</figcaption>
+            </figure>
+          </span>
         </div>
       </li>
       <li class="ev">
